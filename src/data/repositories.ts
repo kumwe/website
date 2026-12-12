@@ -7,6 +7,8 @@ export const REPOSITORY_IDS = [
   'dart-sdk',
   'client',
   'engine',
+  'kumwe-engine',
+  'content-model',
   'canonical-json',
   'localization',
   'secret-envelope',
@@ -41,8 +43,7 @@ export type RepositoryId = (typeof REPOSITORY_IDS)[number];
 export type RepositoryGroup =
   'core' | 'tooling' | 'client' | 'foundation' | 'business-runtime' | 'delivery';
 
-export type RepositoryStage =
-  'alpha' | 'in-development' | 'published' | 'founding-development' | 'proposal' | 'planned';
+export type RepositoryStage = 'beta' | 'in-development' | 'published' | 'planned';
 
 export interface RepositoryDefinition {
   readonly id: RepositoryId;
@@ -67,54 +68,49 @@ const repository = (
   featured,
 });
 
-/**
- * Stage describes the public project posture, not the existence of a repository.
- * Planned package repositories are intentionally not presented as shipped APIs.
- */
+// Track availability separately from whether the repository is featured.
 export const repositories = [
-  repository('app', 'core', 'alpha', true),
-  repository('studio', 'core', 'in-development', true),
+  repository('app', 'core', 'beta', true),
+  repository('studio', 'core', 'beta', true),
   repository('extension-sdk', 'tooling', 'published', true),
   repository('conversion', 'tooling', 'published', true),
-  repository('producer', 'tooling', 'founding-development', true),
-  repository('dart-sdk', 'client', 'proposal', true),
+  repository('producer', 'tooling', 'published', true),
+  repository('dart-sdk', 'client', 'in-development', true),
   repository('client', 'client', 'planned', true),
-  repository('engine', 'core', 'planned', true),
-  repository('canonical-json', 'foundation', 'planned'),
-  repository('localization', 'foundation', 'planned'),
-  repository('secret-envelope', 'foundation', 'planned'),
-  repository('sequence', 'foundation', 'planned'),
-  repository('idempotency', 'foundation', 'planned'),
-  repository('audit', 'foundation', 'planned'),
-  repository('approval', 'foundation', 'planned'),
-  repository('automation', 'foundation', 'planned'),
-  repository('integration', 'foundation', 'planned'),
-  repository('conversion-extension', 'foundation', 'planned'),
-  repository('computation', 'foundation', 'planned'),
-  repository('business-policy', 'business-runtime', 'planned'),
-  repository('access-control', 'business-runtime', 'planned'),
-  repository('access-context', 'business-runtime', 'planned'),
-  repository('contribution', 'business-runtime', 'planned'),
-  repository('interface-standard', 'business-runtime', 'planned'),
-  repository('business-definition', 'business-runtime', 'planned'),
-  repository('business-schema', 'business-runtime', 'planned'),
-  repository('record-values', 'business-runtime', 'planned'),
-  repository('record-model', 'business-runtime', 'planned'),
-  repository('record-query', 'business-runtime', 'planned'),
-  repository('reporting', 'business-runtime', 'planned'),
-  repository('navigation', 'delivery', 'planned'),
-  repository('administrator-contract', 'delivery', 'planned'),
-  repository('portal-contract', 'delivery', 'planned'),
-  repository('business-surface-contract', 'delivery', 'planned'),
-  repository('transaction', 'foundation', 'planned'),
+  repository('engine', 'core', 'published', true),
+  repository('kumwe-engine', 'foundation', 'published'),
+  repository('content-model', 'foundation', 'published'),
+  repository('canonical-json', 'foundation', 'published'),
+  repository('localization', 'foundation', 'published'),
+  repository('secret-envelope', 'foundation', 'published'),
+  repository('sequence', 'foundation', 'published'),
+  repository('idempotency', 'foundation', 'published'),
+  repository('audit', 'foundation', 'published'),
+  repository('approval', 'foundation', 'published'),
+  repository('automation', 'foundation', 'published'),
+  repository('integration', 'foundation', 'published'),
+  repository('conversion-extension', 'foundation', 'published'),
+  repository('computation', 'foundation', 'published'),
+  repository('business-policy', 'business-runtime', 'published'),
+  repository('access-control', 'business-runtime', 'published'),
+  repository('access-context', 'business-runtime', 'published'),
+  repository('contribution', 'business-runtime', 'published'),
+  repository('interface-standard', 'business-runtime', 'published'),
+  repository('business-definition', 'business-runtime', 'published'),
+  repository('business-schema', 'business-runtime', 'published'),
+  repository('record-values', 'business-runtime', 'published'),
+  repository('record-model', 'business-runtime', 'published'),
+  repository('record-query', 'business-runtime', 'published'),
+  repository('reporting', 'business-runtime', 'published'),
+  repository('navigation', 'delivery', 'published'),
+  repository('administrator-contract', 'delivery', 'published'),
+  repository('portal-contract', 'delivery', 'published'),
+  repository('business-surface-contract', 'delivery', 'published'),
+  repository('transaction', 'foundation', 'published'),
 ] as const satisfies readonly RepositoryDefinition[];
 
 export const featuredRepositories = repositories.filter((entry) => entry.featured);
 
-export const packageRepositories = repositories.filter(
-  (entry) => !entry.featured && entry.stage === 'planned',
-);
+export const packageRepositories = repositories.filter((entry) => !entry.featured);
 
-export const repositoriesByGroup = Object.groupBy(repositories, (entry) => entry.group) as Partial<
-  Record<RepositoryGroup, RepositoryDefinition[]>
->;
+export const packagesByGroup = Object.groupBy(packageRepositories, (entry) => entry.group);

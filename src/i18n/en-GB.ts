@@ -64,7 +64,7 @@ export const enGB = {
       {
         id: 'studio',
         title: 'Studio',
-        description: 'Compose, model and manage experiences with confidence.',
+        description: 'Edit content and arrange blocks inside Kumwe App.',
         href: '/studio/',
       },
       {
@@ -76,17 +76,20 @@ export const enGB = {
       {
         id: 'clients',
         title: 'Dart SDK + Clients',
-        description: 'Type-safe SDK and clients for every surface.',
+        description: 'Dart SDK in development. Native clients planned.',
         href: '/clients/',
       },
     ],
   },
+  packageDirectory: {
+    eyebrow: 'PACKAGE DIRECTORY',
+    title: 'Find the package behind a feature.',
+    body: 'Open a repository for its API, release history and compatibility requirements. Check the versions your application uses before upgrading.',
+  },
   repositoryStages: {
-    alpha: 'v2 alpha',
+    beta: 'Beta',
     'in-development': 'In development',
     published: 'Published',
-    'founding-development': 'Founding development',
-    proposal: 'Proposal',
     planned: 'Planned',
   },
   repositoryGroups: {
@@ -100,151 +103,151 @@ export const enGB = {
   repositories: {
     app: {
       title: 'Kumwe App',
-      summary:
-        'The CMS and business application platform. The v2 alpha has passed Gate A and is preparing for Gate B.',
+      summary: 'The v2 beta combines content publishing, business records and workflows.',
     },
     studio: {
       title: 'Kumwe Studio',
-      summary:
-        'The contextual content-authoring workspace. Core integration primitives exist; the unified authoring journey remains incomplete.',
+      summary: 'Create and edit content, layout and reusable types inside the App editor.',
     },
     'extension-sdk': {
       title: 'Extension SDK',
-      summary:
-        'Published contracts and development tooling for installable Kumwe extensions. Adoption across App continues.',
+      summary: 'Define contributions, read manifests and inspect extension packages.',
     },
     conversion: {
       title: 'Conversion',
-      summary:
-        'A published conversion package that demonstrates a focused, reusable ecosystem capability.',
+      summary: 'Exact money and quantity values with exchange-rate and unit provider interfaces.',
     },
     producer: {
       title: 'Producer',
-      summary:
-        'Founding development for producing extension projects and repeatable package workflows.',
+      summary: 'Validate Studio compositions and render HTML and design-token CSS in PHP.',
     },
     'dart-sdk': {
       title: 'Dart SDK',
-      summary:
-        'A public proposal for typed Dart access to Kumwe services. It is direction, not a released SDK.',
+      summary: 'A development build for typed access to Kumwe services from Dart.',
     },
     client: {
       title: 'Flutter client',
-      summary:
-        'A planned, documentation-first native client. Flutter Web is deliberately outside the current client direction.',
+      summary: 'The design for native desktop and mobile clients.',
     },
     engine: {
       title: 'Kumwe Engine',
-      summary:
-        'A planned composition point for reusable contracts as the package ecosystem is extracted and stabilised.',
+      summary: 'Native decimal arithmetic, formula evaluation and canonical encoding.',
+    },
+    'kumwe-engine': {
+      title: 'PHP engine extension',
+      summary: 'The PHP binding for the native Kumwe Engine.',
+    },
+    'content-model': {
+      title: 'Content model',
+      summary: 'Content, revisions, translations and editorial workflows.',
     },
     'canonical-json': {
       title: 'Canonical JSON',
-      summary: 'Planned deterministic JSON representation and hashing primitives.',
+      summary: 'Deterministic JSON representation and conformance examples.',
     },
     localization: {
       title: 'Localisation',
-      summary: 'Planned locale resolution, message catalogue and override contracts.',
+      summary: 'Locale resolution, message catalogue and override contracts.',
     },
     'secret-envelope': {
       title: 'Secret envelope',
-      summary: 'Planned portable contracts for bounded encrypted values and key metadata.',
+      summary: 'Portable contracts for bounded encrypted values and key metadata.',
     },
     sequence: {
       title: 'Sequence',
-      summary: 'Planned portable sequence allocation and identity contracts.',
+      summary: 'Document numbering formats, reset rules and allocation.',
     },
     idempotency: {
       title: 'Idempotency',
-      summary: 'Planned replay-safe mutation and result-recovery contracts.',
+      summary: 'Replay-safe mutation and result-recovery contracts.',
     },
     audit: {
       title: 'Audit',
-      summary: 'Planned actor-attributed audit event contracts.',
+      summary: 'Actor-attributed audit event contracts.',
     },
     approval: {
       title: 'Approval',
-      summary: 'Planned maker-checker and high-impact action approval contracts.',
+      summary: 'Maker-checker and high-impact action approval contracts.',
     },
     automation: {
       title: 'Automation',
-      summary: 'Planned durable job, retry and schedule contracts.',
+      summary: 'Durable job, retry and schedule contracts.',
     },
     integration: {
       title: 'Integration',
-      summary: 'Planned durable external integration and event contracts.',
+      summary: 'Event catalogues, payload validation and integration contracts.',
     },
     'conversion-extension': {
       title: 'Conversion extension',
-      summary: 'Planned App adapter for the published conversion capability.',
+      summary: 'Extension declarations for currency and unit conversion providers.',
     },
     computation: {
       title: 'Computation',
-      summary: 'Planned bounded formula and dependency-evaluation contracts.',
+      summary: 'Native computation and canonical encoding adapters.',
     },
     'business-policy': {
       title: 'Business policy',
-      summary: 'Planned business record and field policy contracts.',
+      summary: 'Business record and field policy contracts.',
     },
     'access-control': {
       title: 'Access control',
-      summary: 'Planned capability and policy-decision contracts.',
+      summary: 'Capability and policy-decision contracts.',
     },
     'access-context': {
       title: 'Access context',
-      summary: 'Planned explicit actor, site and organisation context contracts.',
+      summary: 'Explicit actor and access context for each operation.',
     },
     contribution: {
       title: 'Contribution',
-      summary: 'Planned typed, owner-aware extension contribution contracts.',
+      summary: 'Typed, owner-aware extension contribution contracts.',
     },
     'interface-standard': {
       title: 'Interface standard',
-      summary: 'Planned semantic and accessible interface conformance contracts.',
+      summary: 'Semantic and accessible interface conformance contracts.',
     },
     'business-definition': {
       title: 'Business definition',
-      summary: 'Planned versioned entity, field, relationship, view and action contracts.',
+      summary: 'Versioned entity, field, relationship, view and action contracts.',
     },
     'business-schema': {
       title: 'Business schema',
-      summary: 'Planned portable relational schema planning contracts.',
+      summary: 'Portable relational schema planning contracts.',
     },
     'record-values': {
       title: 'Record values',
-      summary: 'Planned exact typed-value normalisation and persistence contracts.',
+      summary: 'Exact numeric normalisation and date and time semantics for record fields.',
     },
     'record-model': {
       title: 'Record model',
-      summary: 'Planned transactional business-record model contracts.',
+      summary: 'Immutable records, revisions, replay outcomes and scopes.',
     },
     'record-query': {
       title: 'Record query',
-      summary: 'Planned bounded filtering, sorting, projection and pagination contracts.',
+      summary: 'Bounded filtering, sorting, projection and pagination contracts.',
     },
     reporting: {
       title: 'Reporting',
-      summary: 'Planned permission-aware reporting and projection contracts.',
+      summary: 'Report definitions and projection contracts.',
     },
     navigation: {
       title: 'Navigation',
-      summary: 'Planned permission-aware workspace and navigation contracts.',
+      summary: 'Navigation trees, records and persistence contracts.',
     },
     'administrator-contract': {
       title: 'Administrator contract',
-      summary: 'Planned administrator surface and contribution contracts.',
+      summary: 'Administrator surface and contribution contracts.',
     },
     'portal-contract': {
       title: 'Portal contract',
-      summary: 'Planned authenticated portal surface and contribution contracts.',
+      summary: 'Authenticated portal surface and contribution contracts.',
     },
     'business-surface-contract': {
       title: 'Business surface contract',
-      summary: 'Planned parity contracts across graphical, API, CLI and MCP surfaces.',
+      summary: 'Custom business action, view and field presentation contracts.',
     },
     transaction: {
       title: 'Transaction',
-      summary: 'Planned transaction ownership and boundary contracts.',
+      summary: 'Transaction ownership and boundary contracts.',
     },
   },
   pages: {
@@ -254,7 +257,7 @@ export const enGB = {
         'Build governed content and business applications on one secure, extensible open-source platform.',
       hero: {
         eyebrow: 'ONE CORE · EVERY SURFACE',
-        status: 'App v2 alpha · Gate A passed · Gate B preparation',
+        status: 'App v2 beta · Studio beta',
         title: 'Publish your world. Run your business. Extend everything.',
         titleLines: ['Publish your world.', 'Run your business.', 'Extend everything.'],
         summary:
@@ -294,13 +297,13 @@ export const enGB = {
         {
           eyebrow: 'EXTENSIBLE BY CONTRACT',
           title: 'Add capability without breaking the core.',
-          body: 'Signed packages, owner-aware contributions and a published Extension SDK give independently installable components a governed route into Kumwe. The ecosystem is being separated into focused contracts as those boundaries stabilise.',
-          note: 'Published, in-development, proposed and planned projects are labelled separately throughout this site.',
+          body: 'Use the Extension SDK to declare what your extension adds. Kumwe checks package signatures, compatibility and ownership before it activates contributions.',
+          note: 'The package directory links to the contracts behind content, business records and delivery.',
         },
         {
           eyebrow: 'BUILT IN THE OPEN',
-          title: 'Follow the evidence, not a promise.',
-          body: 'The App v2 alpha has passed its first release gate. Studio’s unified contextual-authoring journey, broader SDK adoption and the native client ecosystem remain active work with their current status visible in public repositories.',
+          title: 'Follow development on GitHub.',
+          body: 'The App v2 beta includes Studio for content authoring. Explore the source, review releases and follow work on the Dart SDK and planned native clients.',
         },
       ],
       closing: {
@@ -315,7 +318,7 @@ export const enGB = {
         'Explore Kumwe’s shared CMS and business application platform, delivery surfaces and operational foundations.',
       hero: {
         eyebrow: 'KUMWE APP',
-        status: 'v2 alpha · Gate A passed',
+        status: 'App v2 beta',
         title: 'Content and business, governed together.',
         summary:
           'One application core serves managed content and typed business records, then carries the same authority, policy and audit decisions to every supported interface.',
@@ -366,42 +369,42 @@ export const enGB = {
     studio: {
       metaTitle: 'Studio — Kumwe',
       metaDescription:
-        'Understand the target, current primitives and open integration work for Kumwe’s contextual content-authoring experience.',
+        'Create content in Kumwe App, edit fields and layouts in Studio, save reusable types and preview saved revisions.',
       hero: {
         eyebrow: 'CONTEXTUAL AUTHORING',
-        status: 'In development · unified journey incomplete',
+        status: 'Studio beta · Integrated in App v2',
         title: 'Author in context. Stay with the work.',
         summary:
-          'Studio is the target page builder and content editor for Kumwe: layout, blocks, typed fields and values in one resource-bound workspace. That end-to-end App journey is not complete yet.',
+          'Open Content in Kumwe App to create a page or edit an existing item. Studio brings the fields, values and layout for that item into one workspace.',
         primaryAction: { label: 'View Studio' },
-        secondaryAction: { label: 'Read App integration status' },
+        secondaryAction: { label: 'Read the App authoring guide' },
       },
       sections: [
         {
-          eyebrow: 'PRODUCT DIRECTION',
-          title: 'One workspace, not a catalogue hand-off.',
-          body: 'Creating or editing managed content should open Studio for that exact item, preserve its authority and unsaved state, and support clear outcomes for saving the item or creating reusable types.',
+          eyebrow: 'GET STARTED',
+          title: 'Start blank or reuse a content type.',
+          body: 'Choose New in Content. Start with a blank canvas or pick a type available to you. When you edit an existing item, Studio opens with its saved values and layout.',
         },
         {
-          eyebrow: 'WHAT EXISTS',
-          title: 'Strong primitives are already connected.',
-          body: 'App has a compiled Studio shell, a Blueprint canvas, authenticated PHP host dispatch, bounded content context, persistence, media, preview, localisation, telemetry and extension-contribution primitives.',
-          note: 'These primitives are valuable infrastructure; they are not evidence that the complete contextual-authoring journey has passed.',
+          eyebrow: 'EDIT',
+          title: 'Arrange blocks and fill in the details.',
+          body: 'Define fields in Model, enter values in Content and arrange blocks on the canvas. You can insert blocks with the keyboard and expand the editor without leaving the item.',
         },
         {
-          eyebrow: 'THE OPEN GAP',
-          title: 'Content creation and editing still cross separate forms.',
-          body: 'The current App route opens a Blueprint-only composition view from an existing content-type version. Blank or reusable-type creation, entry editing, field creation, explicit save outcomes and the full context-preserving acceptance journey remain open.',
+          eyebrow: 'SAVE',
+          title: 'Choose what to reuse.',
+          body: 'Save item keeps a custom layout with that item. Other items using the same type keep their layouts. To share the design, choose Save as new type or Save new type version. The reusable design excludes the item’s values.',
+          note: 'Check the confirmation before saving a layout change on a published item. The new layout goes live when you save.',
         },
         {
-          eyebrow: 'AUTHORITY BOUNDARY',
-          title: 'The browser presents; App remains authoritative.',
-          body: 'Studio’s browser assets are compiled before deployment. PHP application services retain authentication, authorisation, validation, revision, transaction, idempotency and audit authority; production does not require a JavaScript server.',
+          eyebrow: 'PREVIEW AND DELIVERY',
+          title: 'Check the saved revision.',
+          body: 'Preview shows the revision accepted by App. Save your changes first. App checks permissions and manages publication, while Producer validates Studio compositions and renders them in PHP.',
         },
       ],
       closing: {
-        title: 'Track the integrated journey in public.',
-        body: 'Studio and App publish separate contract and implementation status so target, primitives and completed acceptance are never conflated.',
+        title: 'Explore the Studio beta.',
+        body: 'The App authoring guide covers supported controls and current limitations. The Studio repository contains the editor, examples and integration contracts.',
         action: { label: 'Explore Studio on GitHub' },
       },
     },
@@ -411,10 +414,10 @@ export const enGB = {
         'Build signed, governed Kumwe extensions with published SDK contracts and a shared application-service boundary.',
       hero: {
         eyebrow: 'EXTENSION ECOSYSTEM',
-        status: 'SDK published · App adoption ongoing',
+        status: 'Extension SDK published',
         title: 'Extend the platform. Keep one set of rules.',
         summary:
-          'Kumwe extensions contribute capability through typed, owned contracts and install through a signed pipeline. The Extension SDK is published while adoption across App continues.',
+          'Define contributions with the Extension SDK, inspect your package and install a signed release in Kumwe App.',
         primaryAction: { label: 'Open the Extension SDK' },
         secondaryAction: { label: 'Read extension documentation' },
       },
@@ -431,20 +434,21 @@ export const enGB = {
         },
         {
           eyebrow: 'PUBLIC TOOLING',
-          title: 'Published foundations, honest adoption status.',
-          body: 'The Extension SDK provides public development contracts. Conversion is published as a focused package, and Producer is in founding development for repeatable project and package workflows.',
+          title: 'Choose the package for your task.',
+          body: 'The SDK handles extension contracts. Separate packages provide conversion tools and the PHP renderer used by Studio.',
           items: [
             {
               title: 'Extension SDK',
-              description: 'Published SDK contracts; integration and adoption continue in App.',
+              description: 'Declare extensions, parse manifests and inspect archives.',
             },
             {
               title: 'Conversion',
-              description: 'Published reusable conversion capability.',
+              description:
+                'Work with exact money and quantity values through rate and unit providers.',
             },
             {
               title: 'Producer',
-              description: 'Founding development for extension project production workflows.',
+              description: 'Validate Studio compositions and render HTML and CSS in PHP.',
             },
           ],
         },
@@ -457,16 +461,15 @@ export const enGB = {
     },
     clients: {
       metaTitle: 'Clients — Kumwe',
-      metaDescription:
-        'Follow Kumwe’s proposed Dart SDK and documentation-first native Flutter client direction.',
+      metaDescription: 'Explore the Dart SDK in development and plans for a native Flutter client.',
       hero: {
         eyebrow: 'CLIENT ECOSYSTEM',
-        status: 'Dart SDK proposed · Flutter client planned',
+        status: 'Dart SDK in development · Flutter client planned',
         title: 'Native clients, designed from the contract out.',
         summary:
-          'The client direction starts with documented service contracts, proposes a typed Dart SDK, and plans a native Flutter client without positioning Flutter Web as another Kumwe front end.',
+          'The Dart SDK is under development. A native Flutter client for desktop and mobile is planned.',
         primaryAction: { label: 'View the client plan' },
-        secondaryAction: { label: 'Read the Dart SDK proposal' },
+        secondaryAction: { label: 'Explore the Dart SDK' },
       },
       sections: [
         {
@@ -476,31 +479,31 @@ export const enGB = {
         },
         {
           eyebrow: 'DART SDK',
-          title: 'A typed proposal, not a released dependency.',
-          body: 'The Dart SDK repository records the intended package shape and client boundary. Applications should not treat that proposal as a stable published SDK until its status changes.',
+          title: 'Try the development build.',
+          body: 'The repository includes typed business models, site-specific requests, session handling and tests. The API can still change before the first stable release.',
         },
         {
           eyebrow: 'FLUTTER CLIENT',
           title: 'A planned native experience.',
-          body: 'The Flutter client is planned for supported native targets after the service and Dart boundaries are proven. Flutter Web is deliberately excluded: Kumwe’s existing web surfaces remain the web delivery path.',
+          body: 'The client plan covers native targets. Kumwe’s existing administrator and portal remain the web interfaces.',
         },
       ],
       closing: {
         title: 'Review the direction while it is still being shaped.',
-        body: 'The client and SDK repositories make scope and maturity visible before implementation claims are made.',
+        body: 'The client repository describes the planned experience. The SDK repository tracks implementation and tests.',
         action: { label: 'Open the client repository' },
       },
     },
     packages: {
       metaTitle: 'Packages — Kumwe',
       metaDescription:
-        'Explore the published, in-development and planned repositories that form Kumwe’s modular contract ecosystem.',
+        'Find the published packages behind Kumwe’s content editor, business records, permissions and delivery surfaces.',
       hero: {
         eyebrow: 'MODULAR FOUNDATIONS',
-        status: 'Package extraction planned',
+        status: 'Published packages',
         title: 'Small contracts. One coherent platform.',
         summary:
-          'Kumwe is preparing focused repositories for portable platform boundaries. Their public existence signals architecture and collaboration space; it does not mean those planned APIs have shipped.',
+          'Kumwe App uses versioned packages for content, permissions, exact record values and more. Each repository documents the part it provides.',
         primaryAction: { label: 'Browse Kumwe repositories' },
         secondaryAction: { label: 'See the roadmap' },
       },
@@ -508,65 +511,64 @@ export const enGB = {
         {
           eyebrow: 'FOUNDATION',
           title: 'Reusable behaviour below the application surface.',
-          body: 'Planned packages cover deterministic representation, localisation, secret envelopes, sequences, idempotency, audit, approvals, transactions, automation, integrations, conversion adapters and bounded computation.',
+          body: 'Content Model defines revisions, translations and editorial workflows. Other packages handle numbering, approvals, transactions, audit records and integrations. The PHP engine extension connects App to native computation.',
         },
         {
           eyebrow: 'BUSINESS RUNTIME',
           title: 'Typed records without turning core into an ERP.',
-          body: 'Planned contracts separate contributions, access, definitions, relational schema, exact values, record models, queries, policies and reporting. Independently installable business modules can compose those capabilities later.',
+          body: 'Business Definition describes entities and fields. Record Values normalises exact numbers and dates. Record Model tracks revisions, while Record Query defines how callers filter and select data.',
         },
         {
           eyebrow: 'DELIVERY',
           title: 'Keep every surface aligned.',
-          body: 'Navigation, administrator, portal and business-surface contracts are planned to preserve capability filtering and application-service parity as the ecosystem grows.',
-          note: 'Unless a card is explicitly marked Published, its repository is a planned boundary rather than a released package API.',
+          body: 'Shared contracts describe navigation, administrator and portal contributions, actions and views. App applies permissions when it presents each surface.',
         },
       ],
       closing: {
-        title: 'Use maturity labels as part of the API.',
-        body: 'Choose published packages for present work and follow proposals or planned repositories when contributing to direction.',
+        title: 'Find more projects.',
+        body: 'Explore the App, Studio, Producer, Extension SDK and native engine repositories alongside these packages.',
         action: { label: 'Browse all repositories' },
       },
     },
     roadmap: {
       metaTitle: 'Roadmap — Kumwe',
       metaDescription:
-        'Follow Kumwe’s evidence-based path from App v2 alpha through Studio integration, SDK adoption, clients and modular packages.',
+        'Track the App v2 beta, Studio authoring, published packages and plans for native clients and business modules.',
       hero: {
         eyebrow: 'PROJECT TRAJECTORY',
-        status: 'Gate A passed · Gate B preparation',
+        status: 'App v2 beta · Stable release pending',
         title: 'Build the foundation before the modules.',
         summary:
-          'Kumwe is becoming an ERP-capable application platform without becoming an ERP. The roadmap delivers safe extension contracts and shared runtime capabilities before domain modules are built.',
+          'App v2 is in beta. It combines content editing, business records and signed extensions. Follow the release notes for downloadable builds and the App status ledger for changes on the development branch.',
         primaryAction: { label: 'Read live App status' },
         secondaryAction: { label: 'View releases' },
       },
       sections: [
         {
           eyebrow: 'NOW',
-          title: 'Qualify App v2 and complete the shared core.',
-          body: 'The v2 alpha has passed Gate A and is preparing for Gate B. Current work preserves portable databases, recovery, extension trust and delivery-surface parity while qualification evidence grows.',
+          title: 'Test the App v2 beta.',
+          body: 'Try the demonstration with your own workflows. The path to a stable release includes checking upgrades, recovery, database compatibility and consistent access decisions across the administrator, portal and APIs.',
         },
         {
-          eyebrow: 'IN PARALLEL',
-          title: 'Finish the authoring journey and SDK adoption.',
-          body: 'Studio must complete contextual creation and editing inside App, while the published Extension SDK becomes the normal route for governed extension development. Producer remains in founding development.',
+          eyebrow: 'AUTHORING',
+          title: 'Refine the editor inside App.',
+          body: 'Studio already supports blank and reusable starts, editing existing items, saving layouts and previewing saved revisions. Work continues on canvas feedback, field controls and testing the full editing workflow in App.',
         },
         {
-          eyebrow: 'NEXT',
-          title: 'Prove client boundaries before shipping clients.',
-          body: 'The Dart SDK remains a proposal and the Flutter client remains planned. Documentation and behavioural contracts come first; implementation follows qualified server APIs.',
+          eyebrow: 'CLIENTS',
+          title: 'Test the Dart SDK before shipping native clients.',
+          body: 'The Dart SDK has a development build with typed models and tests. The native Flutter client remains at the planning stage.',
         },
         {
-          eyebrow: 'THEN',
-          title: 'Extract stable contracts into focused packages.',
-          body: 'Engine and package repositories are planned around boundaries already being proven in App. Extraction follows stability rather than creating a second, competing architecture.',
-          note: 'The roadmap stops at ERP-capable platform contracts; accounting, inventory, CRM, payroll and other ERP modules are separate future components.',
+          eyebrow: 'BUSINESS MODULES',
+          title: 'Build on published packages.',
+          body: 'The native engine and packages for definitions, record values, queries, approvals and reporting are available. Developers can use these foundations with the Extension SDK to build business modules.',
+          note: 'Accounting, inventory, CRM and payroll are separate module projects outside the shared App runtime.',
         },
       ],
       closing: {
-        title: 'Use repository status as the current truth.',
-        body: 'Plans explain direction. A passing gate, published package or merged implementation is the evidence for delivered behaviour.',
+        title: 'Check the latest release evidence.',
+        body: 'The App ledger tracks implementation and tests. Consult the release notes for the exact features and limitations of a published build.',
         action: { label: 'Open the App status ledger' },
       },
     },
