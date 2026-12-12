@@ -87,6 +87,7 @@ export const enGB = {
     body: 'Open a repository for its API, release history and compatibility requirements. Check the versions your application uses before upgrading.',
   },
   repositoryStages: {
+    'release-candidate': 'Release candidate',
     beta: 'Beta',
     'in-development': 'In development',
     published: 'Published',
@@ -103,7 +104,7 @@ export const enGB = {
   repositories: {
     app: {
       title: 'Kumwe App',
-      summary: 'The v2 beta combines content publishing, business records and workflows.',
+      summary: 'Publish content, manage business records and run workflows in Kumwe App.',
     },
     studio: {
       title: 'Kumwe Studio',
@@ -257,7 +258,7 @@ export const enGB = {
         'Build governed content and business applications on one secure, extensible open-source platform.',
       hero: {
         eyebrow: 'ONE CORE · EVERY SURFACE',
-        status: 'App v2 beta · Studio beta',
+        status: 'App v2 release candidate · Studio beta',
         title: 'Publish your world. Run your business. Extend everything.',
         titleLines: ['Publish your world.', 'Run your business.', 'Extend everything.'],
         summary:
@@ -272,7 +273,7 @@ export const enGB = {
         {
           eyebrow: 'ONE SET OF RULES',
           title: 'Content and operations, connected by design.',
-          body: 'Kumwe is both a modern CMS and a business application platform. Each surface calls the same application services, so policy, validation, workflow and audit do not drift between interfaces.',
+          body: 'Editors and business teams work in one application. Shared services apply policies, validate changes and record who did what.',
           items: [
             {
               eyebrow: 'CONTENT',
@@ -303,7 +304,7 @@ export const enGB = {
         {
           eyebrow: 'BUILT IN THE OPEN',
           title: 'Follow development on GitHub.',
-          body: 'The App v2 beta includes Studio for content authoring. Explore the source, review releases and follow work on the Dart SDK and planned native clients.',
+          body: 'The App v2 release candidate includes Studio for content authoring. Explore the source, review releases and follow work on the Dart SDK and planned native clients.',
         },
       ],
       closing: {
@@ -318,10 +319,10 @@ export const enGB = {
         'Explore Kumwe’s shared CMS and business application platform, delivery surfaces and operational foundations.',
       hero: {
         eyebrow: 'KUMWE APP',
-        status: 'App v2 beta',
+        status: 'App v2 release candidate',
         title: 'Content and business, governed together.',
         summary:
-          'One application core serves managed content and typed business records, then carries the same authority, policy and audit decisions to every supported interface.',
+          'Manage content and typed business records through shared services that check permissions and record changes.',
         primaryAction: { label: 'Run the demonstration' },
         secondaryAction: { label: 'Read App documentation' },
       },
@@ -351,7 +352,7 @@ export const enGB = {
         {
           eyebrow: 'CONSISTENT DELIVERY',
           title: 'Graphical when people need it. Machine-readable when systems do.',
-          body: 'Administrator and portal interfaces, REST and OpenAPI, CLI commands, MCP tools, workers and the scheduler share the same use-case boundaries. A refusal on one surface cannot quietly become permission on another.',
+          body: 'The administrator, portal, REST API, CLI and MCP tools share application services. Some actions require a person to confirm the change in the browser.',
         },
         {
           eyebrow: 'OPERATIONS MATTER',
@@ -533,21 +534,21 @@ export const enGB = {
     roadmap: {
       metaTitle: 'Roadmap — Kumwe',
       metaDescription:
-        'Track the App v2 beta, Studio authoring, published packages and plans for native clients and business modules.',
+        'Track the App v2 release candidate, Studio authoring, published packages and plans for native clients and business modules.',
       hero: {
         eyebrow: 'PROJECT TRAJECTORY',
-        status: 'App v2 beta · Stable release pending',
+        status: 'App v2 release candidate · Stable release pending',
         title: 'Build the foundation before the modules.',
         summary:
-          'App v2 is in beta. It combines content editing, business records and signed extensions. Follow the release notes for downloadable builds and the App status ledger for changes on the development branch.',
+          'App v2 is in release-candidate testing. Download a published build from Releases. The App status page also covers changes that have yet to ship.',
         primaryAction: { label: 'Read live App status' },
         secondaryAction: { label: 'View releases' },
       },
       sections: [
         {
           eyebrow: 'NOW',
-          title: 'Test the App v2 beta.',
-          body: 'Try the demonstration with your own workflows. The path to a stable release includes checking upgrades, recovery, database compatibility and consistent access decisions across the administrator, portal and APIs.',
+          title: 'Test the App v2 release candidate.',
+          body: 'Try the demonstration with your own workflows. Before upgrading a live installation, rehearse the upgrade and restore a backup on a test system using the same database engine.',
         },
         {
           eyebrow: 'AUTHORING',

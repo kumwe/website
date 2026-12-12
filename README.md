@@ -58,7 +58,7 @@ npm run qa
 - `/roadmap/` — evidence-based delivery trajectory
 - `/open-source/` — contribution, licensing and stewardship
 
-Check project labels in `src/data/repositories.ts` and copy in `src/i18n/en-GB.ts` against [App releases](https://github.com/kumwe/app/releases), the [Studio host guide](https://github.com/kumwe/app/blob/master/docs/studio-composition-authoring.md), the [App dependency lock](https://github.com/kumwe/app/blob/master/composer.lock) and each project’s published releases. Keep beta releases, development builds and planned clients distinct.
+Check project labels in `src/data/repositories.ts` and copy in `src/i18n/en-GB.ts` against [App releases](https://github.com/kumwe/app/releases), the [Studio host guide](https://github.com/kumwe/app/blob/master/docs/studio-composition-authoring.md), the [App dependency lock](https://github.com/kumwe/app/blob/master/composer.lock) and each project’s published releases. Check the App and Studio stages independently. Keep release candidates, betas, development builds and planned clients distinct. The releases link lists published builds, including prereleases.
 
 ## Localisation
 

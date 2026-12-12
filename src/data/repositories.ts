@@ -43,7 +43,8 @@ export type RepositoryId = (typeof REPOSITORY_IDS)[number];
 export type RepositoryGroup =
   'core' | 'tooling' | 'client' | 'foundation' | 'business-runtime' | 'delivery';
 
-export type RepositoryStage = 'beta' | 'in-development' | 'published' | 'planned';
+export type RepositoryStage =
+  'release-candidate' | 'beta' | 'in-development' | 'published' | 'planned';
 
 export interface RepositoryDefinition {
   readonly id: RepositoryId;
@@ -70,7 +71,7 @@ const repository = (
 
 // Track availability separately from whether the repository is featured.
 export const repositories = [
-  repository('app', 'core', 'beta', true),
+  repository('app', 'core', 'release-candidate', true),
   repository('studio', 'core', 'beta', true),
   repository('extension-sdk', 'tooling', 'published', true),
   repository('conversion', 'tooling', 'published', true),

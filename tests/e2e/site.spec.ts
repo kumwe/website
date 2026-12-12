@@ -51,13 +51,13 @@ test.describe('static public routes', () => {
 });
 
 test.describe('ecosystem status', () => {
-  test('distinguishes beta applications, published packages and future clients', async ({
+  test('distinguishes the App release candidate from Studio beta and planned clients', async ({
     page,
   }) => {
     await openPublicRoute(page, '/open-source/');
     const projects = page.getByRole('region', { name: 'The active ecosystem repositories.' });
     for (const [repository, status] of Object.entries({
-      app: 'Beta',
+      app: 'Release candidate',
       studio: 'Beta',
       producer: 'Published',
       engine: 'Published',
@@ -104,12 +104,16 @@ test.describe('ecosystem status', () => {
   });
 
   test('links authoring guidance and release evidence to the App repository', async ({ page }) => {
+    await openPublicRoute(page, '/platform/');
+    await expect(page.locator('.mission-status')).toContainText('App v2 release candidate');
     await openPublicRoute(page, '/studio/');
+    await expect(page.locator('.mission-status')).toContainText('Studio beta');
     await expect(page.getByRole('link', { name: 'Read the App authoring guide' })).toHaveAttribute(
       'href',
       'https://github.com/kumwe/app/blob/master/docs/studio-composition-authoring.md',
     );
     await openPublicRoute(page, '/roadmap/');
+    await expect(page.locator('.mission-status')).toContainText('App v2 release candidate');
     await expect(page.getByRole('link', { name: 'Read live App status' })).toHaveAttribute(
       'href',
       'https://github.com/kumwe/app/blob/master/docs/roadmap/STATUS.md',
