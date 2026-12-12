@@ -91,6 +91,7 @@ export interface WebsiteMessagesShape {
       readonly href: string;
     }[];
   };
+  readonly packageDirectory: SectionCopy;
   readonly repositoryStages: Record<RepositoryStage, string>;
   readonly repositoryGroups: Record<RepositoryGroup, string>;
   readonly repositories: Record<RepositoryId, RepositoryCopy>;

@@ -50,6 +50,77 @@ test.describe('static public routes', () => {
   });
 });
 
+test.describe('ecosystem status', () => {
+  test('distinguishes beta applications, published packages and future clients', async ({
+    page,
+  }) => {
+    await openPublicRoute(page, '/open-source/');
+    const projects = page.getByRole('region', { name: 'The active ecosystem repositories.' });
+    for (const [repository, status] of Object.entries({
+      app: 'Beta',
+      studio: 'Beta',
+      producer: 'Published',
+      engine: 'Published',
+      'dart-sdk': 'In development',
+      client: 'Planned',
+    })) {
+      await expect(
+        projects.locator(`a[href="https://github.com/kumwe/${repository}"]`),
+      ).toContainText(status);
+    }
+
+    await openPublicRoute(page, '/packages/');
+    const packages = page.getByRole('region', { name: 'Find the package behind a feature.' });
+    for (const repository of [
+      'kumwe-engine',
+      'content-model',
+      'record-values',
+      'portal-contract',
+    ]) {
+      await expect(
+        packages.locator(`a[href="https://github.com/kumwe/${repository}"]`),
+      ).toContainText('Published');
+    }
+  });
+
+  test('keeps repository names and summaries readable on narrow screens', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 680 });
+    for (const path of ['/packages/', '/open-source/']) {
+      await openPublicRoute(page, path);
+      const tiles = page.locator('.repository-tile');
+      await expect(tiles.first()).toBeVisible();
+      const clipped = await tiles.evaluateAll((links) =>
+        links
+          .filter(
+            (link) =>
+              !link.querySelector('p')?.textContent?.trim() ||
+              link.scrollWidth > link.clientWidth ||
+              link.getBoundingClientRect().right > window.innerWidth,
+          )
+          .map((link) => link.getAttribute('href')),
+      );
+      expect(clipped).toEqual([]);
+    }
+  });
+
+  test('links authoring guidance and release evidence to the App repository', async ({ page }) => {
+    await openPublicRoute(page, '/studio/');
+    await expect(page.getByRole('link', { name: 'Read the App authoring guide' })).toHaveAttribute(
+      'href',
+      'https://github.com/kumwe/app/blob/master/docs/studio-composition-authoring.md',
+    );
+    await openPublicRoute(page, '/roadmap/');
+    await expect(page.getByRole('link', { name: 'Read live App status' })).toHaveAttribute(
+      'href',
+      'https://github.com/kumwe/app/blob/master/docs/roadmap/STATUS.md',
+    );
+    await expect(page.getByRole('link', { name: 'View releases' })).toHaveAttribute(
+      'href',
+      'https://github.com/kumwe/app/releases',
+    );
+  });
+});
+
 test.describe('home page', () => {
   test('renders the approved hero copy, actions, trust line and product dock', async ({ page }) => {
     await openPublicRoute(page, '/');
@@ -99,7 +170,7 @@ test.describe('home page', () => {
       },
       {
         title: 'Studio',
-        description: 'Compose, model and manage experiences with confidence.',
+        description: 'Edit content and arrange blocks inside Kumwe App.',
         href: '/studio/',
       },
       {
@@ -109,7 +180,7 @@ test.describe('home page', () => {
       },
       {
         title: 'Dart SDK + Clients',
-        description: 'Type-safe SDK and clients for every surface.',
+        description: 'Dart SDK in development. Native clients planned.',
         href: '/clients/',
       },
     ] as const;

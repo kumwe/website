@@ -1,0 +1,32 @@
+---
+import type { RepositoryDefinition } from '../data';
+import { defaultCatalogue } from '../i18n';
+
+interface Props {
+  repository: RepositoryDefinition;
+}
+
+const { repository } = Astro.props;
+const copy = defaultCatalogue.repositories[repository.id];
+---
+
+<a class="repository-tile" href={repository.url} target="_blank" rel="noreferrer">
+  <strong>{repository.name}</strong>
+  <p>{copy.summary}</p>
+  <span>
+    {defaultCatalogue.repositoryStages[repository.stage]} · {copy.title}
+  </span>
+</a>
+
+<style>
+  strong {
+    padding-inline-end: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    flex-grow: 1;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+</style>

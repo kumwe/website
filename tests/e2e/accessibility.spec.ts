@@ -4,6 +4,12 @@ import { expect, test } from '@playwright/test';
 const accessibilityPages = [
   { path: '/', label: 'home page' },
   { path: '/platform/', label: 'platform page' },
+  { path: '/studio/', label: 'studio page' },
+  { path: '/extensions/', label: 'extensions page' },
+  { path: '/clients/', label: 'clients page' },
+  { path: '/packages/', label: 'packages page' },
+  { path: '/roadmap/', label: 'roadmap page' },
+  { path: '/open-source/', label: 'open-source page' },
 ] as const;
 
 for (const target of accessibilityPages) {

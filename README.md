@@ -1,6 +1,6 @@
 # Kumwe website
 
-[![CI](https://github.com/kumwe/website/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kumwe/website/actions/workflows/ci.yml)
+[![Pull request CI](https://github.com/kumwe/website/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/kumwe/website/actions/workflows/ci.yml)
 [![GitHub Pages](https://github.com/kumwe/website/actions/workflows/deploy-pages.yml/badge.svg?branch=main)](https://github.com/kumwe/website/actions/workflows/deploy-pages.yml)
 [![Source version](https://img.shields.io/github/package-json/v/kumwe/website?label=source%20version)](package.json)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.12.0-339933)](package.json)
@@ -38,6 +38,7 @@ Useful commands:
 
 ```sh
 npm run format:check
+npm audit --audit-level=high
 npm run lint
 npm run check
 npm run test
@@ -50,14 +51,14 @@ npm run qa
 
 - `/` — ecosystem overview and orbital hero
 - `/platform/` — Kumwe App and core platform
-- `/studio/` — contextual authoring direction and current status
+- `/studio/` — creating, saving and previewing content in Kumwe App
 - `/extensions/` — signed extension model and SDK
-- `/clients/` — Dart SDK proposal and native Flutter client plan
-- `/packages/` — modular package boundaries and directory
+- `/clients/` — Dart SDK development and native Flutter client plan
+- `/packages/` — published packages and directory
 - `/roadmap/` — evidence-based delivery trajectory
 - `/open-source/` — contribution, licensing and stewardship
 
-Product copy deliberately distinguishes published, alpha, in-development, proposed and planned work. A repository existing does not imply that its package or API has shipped.
+Check project labels in `src/data/repositories.ts` and copy in `src/i18n/en-GB.ts` against [App releases](https://github.com/kumwe/app/releases), the [Studio host guide](https://github.com/kumwe/app/blob/master/docs/studio-composition-authoring.md), the [App dependency lock](https://github.com/kumwe/app/blob/master/composer.lock) and each project’s published releases. Keep beta releases, development builds and planned clients distinct.
 
 ## Localisation
 
@@ -75,7 +76,7 @@ Arabic and Hebrew are marked right-to-left. Planned languages appear as status i
 
 ## Deployment and custom domain
 
-`.github/workflows/deploy-pages.yml` builds and deploys on pushes to `main`. The repository Pages source must be set to **GitHub Actions**.
+Pull requests run `.github/workflows/ci.yml` with Node 24. Pushes to `main` and manual deployments from `main` run the same checks through `.github/workflows/deploy-pages.yml`. Dependency audits report all findings and fail on high or critical severity. Pages publishes the exact `dist/` build that passed the browser and accessibility tests. Only the deployment job has Pages write permission. The repository Pages source must be set to **GitHub Actions**.
 
 The configured canonical domain is `www.kumwe.net`, recorded in `public/CNAME`. The GitHub Pages repository setting remains authoritative for an Actions deployment. To configure or change the domain:
 

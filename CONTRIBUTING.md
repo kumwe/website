@@ -14,6 +14,7 @@ npm run dev
 Before opening a pull request, run the same checks used by continuous integration:
 
 ```sh
+npm audit --audit-level=high
 npm run format:check
 npm run lint
 npm run check

@@ -10,42 +10,11 @@ interface ProductDockItem {
 
 interface Props {
   class?: string;
-  heading?: string;
-  items?: readonly ProductDockItem[];
+  heading: string;
+  items: readonly ProductDockItem[];
 }
 
-const approvedItems = [
-  {
-    title: 'App Core',
-    description: 'The secure foundation for content, data and workflows.',
-    href: '/platform/',
-    icon: 'core',
-  },
-  {
-    title: 'Studio',
-    description: 'Compose, model and manage experiences with confidence.',
-    href: '/studio/',
-    icon: 'studio',
-  },
-  {
-    title: 'Extension SDK',
-    description: 'Build powerful extensions that integrate seamlessly.',
-    href: '/extensions/',
-    icon: 'extension',
-  },
-  {
-    title: 'Dart SDK + Clients',
-    description: 'Type-safe SDK and clients for every surface.',
-    href: '/clients/',
-    icon: 'clients',
-  },
-] as const satisfies readonly ProductDockItem[];
-
-const {
-  class: className,
-  heading = 'Built to move together.',
-  items = approvedItems,
-} = Astro.props;
+const { class: className, heading, items } = Astro.props;
 ---
 
 <section class:list={['product-dock', className]} aria-labelledby="product-dock-heading">
