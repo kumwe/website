@@ -82,6 +82,7 @@ test.describe('home page', () => {
 
     const githubAction = page.getByRole('link').filter({ hasText: 'View on GitHub' }).first();
     await expect(githubAction).toBeVisible();
+    await expect(githubAction).toHaveAccessibleName('View on GitHub — Kumwe');
     await expect(githubAction).toHaveAttribute('href', 'https://github.com/kumwe');
     await expect(page.getByText('Open source · Apache 2.0', { exact: true })).toBeVisible();
 

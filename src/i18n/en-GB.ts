@@ -262,7 +262,7 @@ export const enGB = {
         primaryAction: { label: 'Explore the platform' },
         secondaryAction: {
           label: 'View on GitHub',
-          accessibleLabel: 'View Kumwe on GitHub',
+          accessibleLabel: 'View on GitHub — Kumwe',
         },
       },
       sections: [

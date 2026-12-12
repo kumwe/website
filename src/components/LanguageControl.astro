@@ -1,11 +1,13 @@
 ---
-import { defaultCatalogue, plannedLocaleList } from '../i18n';
+import { DEFAULT_LOCALE, defaultCatalogue, plannedLocaleList } from '../i18n';
 
 const { language } = defaultCatalogue;
+const localeCode = DEFAULT_LOCALE.toUpperCase();
+const summaryLabel = `${localeCode} — ${language.label}: ${language.current}`;
 ---
 
 <details class="language-menu" data-language-menu>
-  <summary class="language-summary" aria-label={`${language.label}: ${language.current}`}>
+  <summary class="language-summary" aria-label={summaryLabel}>
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
       <path
@@ -16,7 +18,7 @@ const { language } = defaultCatalogue;
         stroke-linecap="round"
       ></path>
     </svg>
-    <span>EN-GB</span>
+    <span>{localeCode}</span>
   </summary>
   <div class="language-panel">
     <h2>{language.label}</h2>
