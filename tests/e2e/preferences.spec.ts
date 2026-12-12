@@ -46,7 +46,7 @@ test.describe('language readiness', () => {
 
     const menu = page.locator('[data-language-menu]');
     const summary = menu.locator('summary');
-    await expect(summary).toHaveAttribute('aria-label', 'Language: English (UK)');
+    await expect(summary).toHaveAccessibleName('EN-GB — Language: English (UK)');
     await expect(summary).toContainText('EN-GB');
     await summary.click();
 
