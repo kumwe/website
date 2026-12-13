@@ -3,7 +3,7 @@ import CinematicScene from '../components/CinematicScene.astro';
 import OpenSourceShield from '../components/OpenSourceShield.astro';
 import ProductDock from '../components/ProductDock.astro';
 import OrbitalScene from '../components/orbit/OrbitalScene.astro';
-import { featuredRepositories, pages } from '../data';
+import { EXTERNAL_LINKS, featuredRepositories, pages } from '../data';
 import { defaultCatalogue } from '../i18n';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
@@ -41,7 +41,20 @@ const productItems = homeExperience.products.map((product, index) => ({
               </span>
             </a>
             <a
-              class="button button-secondary button-github"
+              class="button button-secondary"
+              href={EXTERNAL_LINKS.studioPlayground}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {homeExperience.playgroundAction.label}
+              <span aria-hidden="true">↗</span>
+              <span class="sr-only"> — {defaultCatalogue.accessibility.externalLink}</span>
+            </a>
+          </div>
+          <div class="home-trust">
+            <OpenSourceShield label={homeExperience.trustLine} />
+            <a
+              class="home-source"
               href={pages.home.secondaryActionHref}
               target="_blank"
               rel="noreferrer"
@@ -56,7 +69,6 @@ const productItems = homeExperience.products.map((product, index) => ({
               </svg>
             </a>
           </div>
-          <OpenSourceShield class="home-trust" label={homeExperience.trustLine} />
         </div>
 
         <div class="home-hero__orbit" data-home-orbital-viewport>

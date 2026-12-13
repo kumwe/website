@@ -83,6 +83,7 @@ export interface WebsiteMessagesShape {
   };
   readonly homeExperience: {
     readonly trustLine: string;
+    readonly playgroundAction: ActionCopy;
     readonly ecosystemTitle: string;
     readonly products: readonly {
       readonly id: 'platform' | 'studio' | 'extensions' | 'clients';

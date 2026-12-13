@@ -13,6 +13,7 @@ interface Props {
 const { pageId } = Astro.props;
 const copy = defaultCatalogue.pages[pageId];
 const page = pages[pageId];
+const closingHref = 'closingActionHref' in page ? page.closingActionHref : page.primaryActionHref;
 const visual = MISSION_VISUALS[pageId];
 const scenes = MISSION_SCENES[pageId];
 const sections = copy.sections as readonly SectionCopy[];
@@ -45,6 +46,9 @@ const destinationArrow = (href: string) => (isExternal(href) ? '↗' : '→');
             >
               {copy.hero.primaryAction.label}
               <span aria-hidden="true">{destinationArrow(page.primaryActionHref)}</span>
+              {isExternal(page.primaryActionHref) && (
+                <span class="sr-only"> — {defaultCatalogue.accessibility.externalLink}</span>
+              )}
             </a>
             <a
               class="button button-secondary"
@@ -172,12 +176,12 @@ const destinationArrow = (href: string) => (isExternal(href) ? '↗' : '→');
         </div>
         <a
           class="button button-primary"
-          href={page.primaryActionHref}
-          target={isExternal(page.primaryActionHref) ? '_blank' : undefined}
-          rel={isExternal(page.primaryActionHref) ? 'noreferrer' : undefined}
+          href={closingHref}
+          target={isExternal(closingHref) ? '_blank' : undefined}
+          rel={isExternal(closingHref) ? 'noreferrer' : undefined}
         >
           {copy.closing.action.label}
-          <span aria-hidden="true">{destinationArrow(page.primaryActionHref)}</span>
+          <span aria-hidden="true">{destinationArrow(closingHref)}</span>
         </a>
       </section>
     )}
