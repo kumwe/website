@@ -125,6 +125,44 @@ test.describe('ecosystem status', () => {
   });
 });
 
+test.describe('Studio playground', () => {
+  for (const [path, label, destination] of [
+    ['/', 'Try Studio', 'https://studio.kumwe.net/'],
+    ['/studio/', 'Open Studio playground', 'https://studio.kumwe.net/?demo=studio'],
+  ] as const) {
+    test(`launches the matching example from ${path} with the keyboard`, async ({ page }) => {
+      // Exercise the new tab without depending on an external deployment during CI.
+      await page
+        .context()
+        .route('https://studio.kumwe.net/**', (route) =>
+          route.fulfill({ contentType: 'text/html', body: '<title>Studio</title>' }),
+        );
+      await openPublicRoute(page, path);
+      const action = page.getByRole('link', { name: `${label} — Opens in a new tab` });
+      await expect(action).toBeVisible();
+      await expect(action).toHaveAttribute('href', destination);
+      await expect(action).toHaveAttribute('rel', 'noreferrer');
+      const opened = page.waitForEvent('popup');
+      await action.press('Enter');
+      const playground = await opened;
+      await expect(playground).toHaveURL(destination);
+      await playground.close();
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        `https://www.kumwe.net${path}`,
+      );
+    });
+  }
+
+  test('keeps the Studio repository accessible alongside the browser demo', async ({ page }) => {
+    await openPublicRoute(page, '/studio/');
+    await expect(page.getByRole('link', { name: 'Explore Studio on GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/kumwe/studio',
+    );
+  });
+});
+
 test.describe('home page', () => {
   test('renders the approved hero copy, actions, trust line and product dock', async ({ page }) => {
     await openPublicRoute(page, '/');

@@ -51,7 +51,7 @@ npm run qa
 
 - `/` — ecosystem overview and orbital hero
 - `/platform/` — Kumwe App and core platform
-- `/studio/` — creating, saving and previewing content in Kumwe App
+- `/studio/` — try the editable Studio page and learn how to save and preview in Kumwe App
 - `/extensions/` — signed extension model and SDK
 - `/clients/` — Dart SDK development and native Flutter client plan
 - `/packages/` — published packages and directory
@@ -59,6 +59,12 @@ npm run qa
 - `/open-source/` — contribution, licensing and stewardship
 
 Check project labels in `src/data/repositories.ts` and copy in `src/i18n/en-GB.ts` against [App releases](https://github.com/kumwe/app/releases), the [Studio host guide](https://github.com/kumwe/app/blob/master/docs/studio-composition-authoring.md), the [App dependency lock](https://github.com/kumwe/app/blob/master/composer.lock) and each project’s published releases. Check the App and Studio stages independently. Keep release candidates, betas, development builds and planned clients distinct. The releases link lists published builds, including prereleases.
+
+## Studio playground
+
+**Try Studio** on the home page opens [studio.kumwe.net](https://studio.kumwe.net/). **Open Studio playground** on the Studio page opens the [editable Studio example](https://studio.kumwe.net/?demo=studio). Change the text, move a block and check the draft preview. Use **Download project JSON** before leaving to keep a copy. The playground works in the browser and edits never publish to this website.
+
+The [playground repository](https://github.com/kumwe/studio-playground) owns the examples, editor release checks and deployment. Keep its canonical base URL in `src/data/site.ts` and the selected example in `src/data/pages.ts`. The website links directly to the playground and has no Studio runtime dependency. See [the integration guide](https://studio.kumwe.net/guides/integrate/) for embedding Studio in another application.
 
 ## Localisation
 

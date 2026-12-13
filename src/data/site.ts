@@ -14,6 +14,7 @@ export const SITE = {
 export const EXTERNAL_LINKS = {
   github: 'https://github.com/kumwe',
   websiteRepository: 'https://github.com/kumwe/website',
+  studioPlayground: 'https://studio.kumwe.net/',
   app: 'https://github.com/kumwe/app',
   documentation: 'https://github.com/kumwe/app/tree/master/docs',
   issues: 'https://github.com/kumwe/app/issues',

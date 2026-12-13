@@ -1,3 +1,5 @@
+import { EXTERNAL_LINKS } from './site';
+
 export const PAGE_IDS = [
   'home',
   'platform',
@@ -16,6 +18,7 @@ export interface PageDefinition {
   readonly path: `/${string}`;
   readonly primaryActionHref: string;
   readonly secondaryActionHref: string;
+  readonly closingActionHref?: string;
 }
 
 /**
@@ -38,9 +41,10 @@ export const pages = {
   studio: {
     id: 'studio',
     path: '/studio/',
-    primaryActionHref: 'https://github.com/kumwe/studio',
+    primaryActionHref: `${EXTERNAL_LINKS.studioPlayground}?demo=studio`,
     secondaryActionHref:
       'https://github.com/kumwe/app/blob/master/docs/studio-composition-authoring.md',
+    closingActionHref: 'https://github.com/kumwe/studio',
   },
   extensions: {
     id: 'extensions',

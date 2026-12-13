@@ -53,6 +53,7 @@ export const enGB = {
   },
   homeExperience: {
     trustLine: 'Open source · Apache 2.0',
+    playgroundAction: { label: 'Try Studio' },
     ecosystemTitle: 'Built to move together.',
     products: [
       {
@@ -370,19 +371,19 @@ export const enGB = {
     studio: {
       metaTitle: 'Studio — Kumwe',
       metaDescription:
-        'Create content in Kumwe App, edit fields and layouts in Studio, save reusable types and preview saved revisions.',
+        'Try the Kumwe Studio page builder in your browser. Edit a sample page, rearrange blocks and preview a draft, then learn how to save and publish in Kumwe App.',
       hero: {
         eyebrow: 'CONTEXTUAL AUTHORING',
         status: 'Studio beta · Integrated in App v2',
         title: 'Author in context. Stay with the work.',
         summary:
-          'Open Content in Kumwe App to create a page or edit an existing item. Studio brings the fields, values and layout for that item into one workspace.',
-        primaryAction: { label: 'View Studio' },
+          'Try an editable version of this page. Change a heading, move a block and preview your draft in the browser. No account required.',
+        primaryAction: { label: 'Open Studio playground' },
         secondaryAction: { label: 'Read the App authoring guide' },
       },
       sections: [
         {
-          eyebrow: 'GET STARTED',
+          eyebrow: 'IN KUMWE APP',
           title: 'Start blank or reuse a content type.',
           body: 'Choose New in Content. Start with a blank canvas or pick a type available to you. When you edit an existing item, Studio opens with its saved values and layout.',
         },
@@ -400,7 +401,7 @@ export const enGB = {
         {
           eyebrow: 'PREVIEW AND DELIVERY',
           title: 'Check the saved revision.',
-          body: 'Preview shows the revision accepted by App. Save your changes first. App checks permissions and manages publication, while Producer validates Studio compositions and renders them in PHP.',
+          body: 'The playground previews your draft locally. In Kumwe App, preview shows the saved revision. App checks permissions and manages publication, while Producer validates Studio compositions and renders them in PHP.',
         },
       ],
       closing: {
