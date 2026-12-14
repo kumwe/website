@@ -23,8 +23,8 @@
     "qa": "npm run format:check && npm run lint && npm run check && npm run test && npm run build"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.6",
-    "astro": "7.4.13",
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.5.0",
     "three": "0.187.0"
   },
   "devDependencies": {
