@@ -1,4 +1,8 @@
-import { expect, test, type Page } from '@playwright/test';
+import { basename } from 'node:path';
+
+import { expect, test, type Page, type Response } from '@playwright/test';
+
+const threePreloads = 'head link[rel="modulepreload"][href^="/_astro/three-"]';
 
 const publicRoutes = [
   {
@@ -27,6 +31,7 @@ test.describe('static public routes', () => {
 
     for (const route of publicRoutes) {
       await openPublicRoute(page, route.path);
+      await expect(page.locator(threePreloads)).toHaveCount(route.path === '/' ? 2 : 0);
 
       const heading = page.getByRole('heading', { level: 1 });
       await expect(heading).toHaveCount(1);
@@ -45,6 +50,7 @@ test.describe('static public routes', () => {
 
     expect(response).not.toBeNull();
     expect(response?.status()).toBe(404);
+    await expect(page.locator(threePreloads)).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('That route is out of orbit.');
     await expect(page.getByRole('link', { name: 'Return to Kumwe' })).toHaveAttribute('href', '/');
   });
@@ -263,6 +269,43 @@ test.describe('home page', () => {
     }
   });
 
+  test('preloads both Three.js imports and keeps each orbital module within 500 kB', async ({
+    page,
+  }) => {
+    const modules: Response[] = [];
+    page.on('response', (response) => {
+      if (/\/_astro\/(OrbitalScene|three-core|three-webgl)\./.test(response.url())) {
+        modules.push(response);
+      }
+    });
+    await openPublicRoute(page, '/');
+
+    const preloads = await page
+      .locator(threePreloads)
+      .evaluateAll((links: HTMLLinkElement[]) => links.map((link) => link.href).sort());
+    expect(preloads).toEqual([
+      expect.stringMatching(/\/three-core\.[\w-]+\.js$/),
+      expect.stringMatching(/\/three-webgl\.[\w-]+\.js$/),
+    ]);
+
+    const entry = page.locator('script[type="module"][src*="/OrbitalScene."]');
+    const entryUrl = await entry.evaluate((script: HTMLScriptElement) => script.src);
+    expect(modules.map((response) => response.url()).sort()).toEqual(
+      [entryUrl, ...preloads].sort(),
+    );
+    for (const response of modules) {
+      expect(response.ok(), response.url()).toBe(true);
+      const body = await response.body();
+      expect(body.length, response.url()).toBeLessThanOrEqual(500_000);
+      if (response.url() === entryUrl) {
+        const source = body.toString('utf8');
+        for (const url of preloads) {
+          expect(source).toContain(basename(new URL(url).pathname));
+        }
+      }
+    }
+  });
+
   test('always exposes a resilient orbital scene, with WebGL optional', async ({ page }) => {
     await openPublicRoute(page, '/');
 
@@ -274,10 +317,23 @@ test.describe('home page', () => {
 
     const mode = await orbitalScene.getAttribute('data-orbit-status');
     if (mode === 'webgl') {
-      await expect(orbitalScene.locator('canvas')).toHaveCount(1);
+      await expect(orbitalScene.locator('canvas')).toBeVisible();
+      await expect(orbitalScene).toHaveClass(/\bis-ready\b/, { timeout: 15_000 });
     } else {
       await expect(orbitalScene).toHaveAttribute('data-orbit-reason', /\S+/);
     }
+  });
+
+  test('keeps the photographic fallback when Save-Data is enabled', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'connection', { value: { saveData: true } });
+    });
+    await openPublicRoute(page, '/');
+
+    const scene = page.locator('[data-orbital-scene]');
+    await expect(scene).toHaveAttribute('data-orbit-reason', 'save-data');
+    await expect(scene.locator('.orbital-scene__fallback')).toBeVisible();
+    await expect(scene.locator('canvas')).toHaveCount(0);
   });
 });
 

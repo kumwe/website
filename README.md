@@ -8,7 +8,7 @@
 
 The public website for [Kumwe](https://www.kumwe.net/), an open-source CMS and business application platform.
 
-The site is a fully static [Astro](https://astro.build/) build for GitHub Pages. Its home page uses a progressively enhanced Three.js scene: Earth, a highlighted Namibia, twinkling stars, a breathing atmosphere, four satellites and an ISS-like station share one depth-tested 3D space. Orbiters pass naturally behind Earth and reappear in front. Visitors who disable motion, enable Save-Data, use lower-powered devices or lack WebGL receive a deliberate static fallback.
+The site is a fully static [Astro](https://astro.build/) build for GitHub Pages. Its home page uses a progressively enhanced Three.js scene: Earth, a highlighted Namibia, twinkling stars, a breathing atmosphere, four satellites and an ISS-like station share one depth-tested 3D space. Orbiters pass naturally behind Earth and reappear in front. Reduced motion keeps the scene still. Visitors using Save-Data, a slow 2G connection or a browser without WebGL 2 see a photographic fallback.
 
 ## Relationship to Core
 
@@ -23,7 +23,7 @@ This repository publishes the public ecosystem website. It does not run Kumwe Co
 - Vitest unit tests, Playwright browser tests and axe accessibility checks
 - GitHub Actions CI and GitHub Pages deployment
 
-The direct Three.js implementation keeps the production hero substantially smaller than a general-purpose globe framework while retaining real 3D orbit geometry and occlusion.
+The production build separates Three.js core, the WebGL renderer and Kumwe's orbital scene so browsers can reuse the library files across scene updates. Only the home page preloads the two library modules. The browser tests check that the preloads match the scene's imports and each minified file stays within 500 kB. When upgrading Three.js, check the module paths in [astro.config.mjs](astro.config.mjs) if the build reports a missing bundle.
 
 ## Local development
 
